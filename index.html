@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一字玄机 · 人生运势测试</title>
+  <meta name="description" content="一字玄机 · 人生运势测试是一个轻松有趣的娱乐型运势网页，输入姓名最后一个字、年龄和性别，生成爱情、财运、事业与星语寄言等趣味结果。">
+  <meta name="keywords" content="一字玄机,人生运势测试,娱乐算命,星座测试,爱情运势,财运测试,事业运势,二次元占卜">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="一字玄机 · 人生运势测试">
+  <meta property="og:description" content="轻松有趣的娱乐型运势测试，生成爱情、财运、事业和今日星语寄言。">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-panel" aria-labelledby="site-title">
+      <div class="decor-layer" aria-hidden="true">
+        <span class="decor decor-moon"></span>
+        <span class="decor decor-star star-one">✦</span>
+        <span class="decor decor-star star-two">✧</span>
+        <span class="decor decor-heart">♡</span>
+        <span class="decor decor-cloud cloud-one"></span>
+        <span class="decor decor-cloud cloud-two"></span>
+        <span class="decor decor-sakura sakura-one">✿</span>
+        <span class="decor decor-sakura sakura-two">✿</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Anime style fortune test</p>
+        <h1 id="site-title">一字玄机 · 人生运势测试</h1>
+        <p class="subtitle">输入一个字，让星星和小小直觉为你生成一份轻松的今日运势卡。</p>
+        <div class="hero-badges" aria-label="页面特点">
+          <span>稳定生成</span>
+          <span>无登录</span>
+          <span>纯娱乐</span>
+        </div>
+      </div>
+
+      <form class="destiny-form" id="destinyForm">
+        <div class="form-title">
+          <span class="form-icon" aria-hidden="true">☁</span>
+          <div>
+            <h2>开启今日星语</h2>
+            <p>同样输入每次都会得到同一份结果。</p>
+          </div>
+        </div>
+
+        <label for="nameChar">
+          <span>姓名最后一个字</span>
+          <input id="nameChar" name="nameChar" type="text" maxlength="1" placeholder="如：宁" autocomplete="off" required>
+        </label>
+
+        <label for="age">
+          <span>年龄</span>
+          <input id="age" name="age" type="number" min="1" max="120" placeholder="如：28" required>
+        </label>
+
+        <label for="gender">
+          <span>性别</span>
+          <select id="gender" name="gender" required>
+            <option value="">请选择</option>
+            <option value="female">女</option>
+            <option value="male">男</option>
+            <option value="other">其他 / 不便透露</option>
+          </select>
+        </label>
+
+        <button class="primary-button" type="submit">开始测算 ✨</button>
+      </form>
+
+      <p class="disclaimer">本测试仅供娱乐参考，不构成现实决策建议。</p>
+    </section>
+
+    <section class="loading-panel hidden" id="loadingPanel" aria-live="polite">
+      <div class="spark-loader" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p>正在解析你的命运能量……</p>
+    </section>
+
+    <section class="result-panel hidden" id="resultPanel" aria-live="polite">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Your pastel oracle</p>
+          <h2 id="resultTitle">你的娱乐运势报告</h2>
+        </div>
+        <button class="ghost-button" id="resetButton" type="button">重新测算</button>
+      </div>
+
+      <div class="score-board">
+        <article class="score-card score-main">
+          <span class="score-icon" aria-hidden="true">🌙</span>
+          <div>
+            <span>综合运势</span>
+            <strong id="overallScore">--</strong>
+            <small id="overallLevel">等待星语</small>
+          </div>
+        </article>
+        <article class="score-card">
+          <span class="score-icon" aria-hidden="true">💗</span>
+          <div>
+            <span>爱情运</span>
+            <strong id="loveScore">--</strong>
+            <small id="loveLevel">--</small>
+          </div>
+        </article>
+        <article class="score-card">
+          <span class="score-icon" aria-hidden="true">🫧</span>
+          <div>
+            <span>财运</span>
+            <strong id="wealthScore">--</strong>
+            <small id="wealthLevel">--</small>
+          </div>
+        </article>
+        <article class="score-card">
+          <span class="score-icon" aria-hidden="true">⭐</span>
+          <div>
+            <span>事业运</span>
+            <strong id="careerScore">--</strong>
+            <small id="careerLevel">--</small>
+          </div>
+        </article>
+      </div>
+
+      <div class="result-grid" id="resultGrid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
